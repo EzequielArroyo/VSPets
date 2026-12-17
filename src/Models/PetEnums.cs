@@ -19,7 +19,8 @@ namespace VSPets.Models
         Wolf,
         Bird,
         Fish,
-        Tiger
+        Tiger,
+        Capybara = 15
     }
 
     /// <summary>

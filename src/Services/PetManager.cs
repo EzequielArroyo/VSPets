@@ -524,6 +524,7 @@ namespace VSPets.Services
                 PetType.Bird => color.HasValue ? new Bird(color.Value) : Bird.CreateRandom(),
                 PetType.Fish => color.HasValue ? new Fish(color.Value) : Fish.CreateRandom(),
                 PetType.Tiger => color.HasValue ? new Tiger(color.Value) : Tiger.CreateRandom(),
+                PetType.Capybara => color.HasValue ? new Capybara(color.Value) : Capybara.CreateRandom(),
                 _ => Cat.CreateRandom()
             };
         }

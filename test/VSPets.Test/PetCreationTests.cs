@@ -146,6 +146,7 @@ public class PetCreationTests
     [DataRow(PetType.Bird)]
     [DataRow(PetType.Fish)]
     [DataRow(PetType.Tiger)]
+    [DataRow(PetType.Capybara)]
     public void PetManager_CreatePet_AllTypesSucceed(PetType petType)
     {
         IPet pet = PetManager.Instance.CreatePet(petType, null);
