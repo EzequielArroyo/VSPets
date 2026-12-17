@@ -388,6 +388,9 @@ namespace VSPets.Animation
                     case PetType.Fish:
                         DrawFish(dc, size, baseColor, accentColor, eyeColor, state, frame, outlinePen);
                         break;
+                    case PetType.Capybara:
+                        DrawCapybara(dc, size, baseColor, accentColor, eyeColor, state, frame, outlinePen);
+                        break;
                     case PetType.Tiger:
                         DrawTiger(dc, size, baseColor, accentColor, eyeColor, state, frame, outlinePen);
                         break;
@@ -515,6 +518,77 @@ namespace VSPets.Animation
             pen.Freeze();
             _penCache[key] = pen;
             return pen;
+        }
+
+        #endregion
+
+        #region Capybara Drawing
+
+        private void DrawCapybara(DrawingContext dc, int size, Color baseColor, Color accentColor, Color eyeColor, PetState state, int frame, Pen outlinePen)
+        {
+            var scale = size / 32.0;
+            Brush fur = CreateBrush(baseColor);
+            Brush accent = CreateBrush(accentColor);
+            Brush eye = CreateBrush(eyeColor);
+            Brush shadow = CreateBrush(Color.FromRgb((byte)(baseColor.R * 0.55),
+                (byte)(baseColor.G * 0.55), (byte)(baseColor.B * 0.55)));
+            Pen detail = GetOrCreatePen(eyeColor, scale, PenLineCap.Round, PenLineCap.Round);
+
+            Point At(double x, double y) => new(x * scale, y * scale);
+            void Oval(Brush brush, double x, double y, double rx, double ry, Pen pen = null)
+            {
+                dc.DrawEllipse(brush, pen, At(x, y), rx * scale, ry * scale);
+            }
+
+            var (front, back, _) = GetLegPositions(state, frame);
+            bool sleeping = state == PetState.Sleeping;
+            bool happy = state == PetState.Happy;
+            double lift = state switch
+            {
+                PetState.Idle or PetState.Sleeping => frame * 0.5,
+                PetState.Happy => frame * 1.5,
+                _ => Math.Abs(front) * 0.3
+            };
+            double bodyY = (sleeping ? 21 : 18) - lift;
+            double headY = bodyY - (sleeping ? 1 : 4);
+            double footY = state == PetState.Dragging ? 25 + frame : 24 - lift;
+
+            // Far legs move opposite the near legs. Tuck the feet under the sleeping body.
+            if (!sleeping)
+            {
+                Oval(shadow, 13 - front, footY, 2, 4);
+                Oval(shadow, 26 - back, footY, 2, 4);
+            }
+
+            Oval(fur, 18.5, bodyY, 12, 7.5, outlinePen);
+            Oval(accent, 17, bodyY + 3, 8, 3.5);
+            if (!sleeping)
+            {
+                Oval(fur, 10 + front, footY, 2.3, 4.5, outlinePen);
+                Oval(fur, 23 + back, footY, 2.5, 4.5, outlinePen);
+            }
+
+            // Broad left-facing profile with a blunt muzzle and small folded ears.
+            Oval(shadow, 8, headY - 6, 1.7, 2);
+            dc.DrawRoundedRectangle(fur, outlinePen, new Rect(At(2, headY - 6), At(17, headY + 7)),
+                5 * scale, 5 * scale);
+            Oval(fur, 14, headY - 5.5, 2.2, 2.4, outlinePen);
+            Oval(shadow, 14, headY - 5.5, 1.2, 1.4);
+            dc.DrawRoundedRectangle(shadow, null, new Rect(At(1, headY), At(8, headY + 6.5)),
+                2.4 * scale, 2.4 * scale);
+            Oval(eye, 2.8, headY + 1.5, 1.3, 0.9);
+            dc.DrawLine(detail, At(2, headY + 4), At(4.5, headY + 4));
+            if (sleeping || happy)
+            {
+                Point middle = At(9.5, headY - (happy ? 2 : 0.5));
+                dc.DrawLine(detail, At(8, headY - 1), middle);
+                dc.DrawLine(detail, middle, At(11, headY - 1));
+            }
+            else
+            {
+                Oval(eye, 9.5, headY - 1, 1.4, 1.6);
+                Oval(CreateBrush(Colors.White), 9, headY - 1.6, 0.5, 0.5);
+            }
         }
 
         #endregion
