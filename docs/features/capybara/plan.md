@@ -1,11 +1,11 @@
 # Capybara — plan técnico de implementación
 
-Estado: **aprobado**. Fecha de aprobación: **2026-12-17**. Incremento 1 cerrado tras revisión y verificación. Incremento 2 pendiente de autorización.
+Estado: **aprobado**. Fecha de aprobación: **2026-12-17**. Incremento 1 cerrado tras revisión y verificación. Incremento 2 aprobado por el usuario. El 2026-12-17 el usuario aprobó el cierre del incremento 3 y la referencia explícita a Newtonsoft.Json 13.0.3 exclusivamente en VSPets.Test. Autorizó TASK-07 y la preparación de TASK-08. TASK-08 completada. Los 17 criterios están verificados (sección 19).
 Fecha de elaboración: **2026-12-17**.
 Fuente funcional: [especificación aprobada](spec.md), aprobada el 2026-12-17.
 Instrucciones: [AGENTS.md](../../../AGENTS.md). Contexto: [arquitectura](../../architecture.md).
 
-TASK-00 terminó en la sección 11. La sección 12 registra Red. Ningún AC de Capybara está verificado. La sección 13 registra Green. La sección 14 registra la revisión y el cierre de TASK-04.
+TASK-00 terminó en la sección 11. La sección 12 registra Red. En Red todavía no se había verificado ningún AC. La sección 13 registra Green. La sección 14 registra la revisión y el cierre de TASK-04.
 
 ## 1. Entrada y ausencia de bloqueantes funcionales
 
@@ -189,19 +189,19 @@ Flujo habitual: Pending → In Progress → Ready for Verification → Completed
 
 ### Tabla de seguimiento
 
-Al 2026-12-17 se inició el trabajo de pruebas del incremento 1. El modelo y la fábrica están listos para las verificaciones restantes.
+Al 2026-12-17 las nueve tareas están completadas. Las secciones de ejecución conservan los estados históricos de cada etapa.
 
 | Tarea | Incremento | Estado | Evidencias de verificación | Verificaciones pendientes | Bloqueos y acción requerida |
 |---|---|---|---|---|---|
 | TASK-00 | 0 | Completed | B-00, sección 11. Restore y build correctos, 84 pruebas aprobadas y cobertura superior a ambos mínimos. | Ninguna para B-00. | NU1301 resuelto para esta ejecución con permiso puntual. |
-| TASK-01 | 1 | Ready for Verification | Modelo revisado, A-01/A-02 satisfactorias. | Compatibilidad A-03 en TASK-05. | Sin bloqueo del incremento 1. |
-| TASK-02 | 1 | Ready for Verification | Tipo concreto, DataRow y lista inicial revisados. | M-01, M-04, M-05 y M-06 en TASK-08. | Sin bloqueo del incremento 1. |
+| TASK-01 | 1 | Completed | A-01/A-02 y compatibilidad numérica A-03 satisfactorias. | Ninguna del modelo. | Ninguno. |
+| TASK-02 | 1 | Completed | Tipo concreto, DataRow, R-01 y validación de creación, administración, restauración e inicio (M-01, M-04 a M-06, sección 19). | Ninguna. | Ninguno. |
 | TASK-04 | 1 | Completed | Sección 14, A-01/A-02 y regresión 103/103. | Ninguna del modelo en este incremento. | Ninguno. |
-| TASK-03 | 2 | Pending | Sin ejecución. | A-04, build y M-02. | No evaluados en ejecución. |
-| TASK-06 | 2 | Pending | Sin ejecución. | Matriz A-04. | No evaluados en ejecución. |
-| TASK-05 | 3 | Pending | Sin ejecución. | A-03; M-05 complementa aceptación en TASK-08. | No evaluados en ejecución. |
-| TASK-07 | 4 | Pending | Sin ejecución. | Build, suite completa, cobertura y R-01 finales. | No evaluados en ejecución. |
-| TASK-08 | 4 | Pending | Sin ejecución. | M-01 a M-06 y evidencia por AC. | No evaluados en ejecución. |
+| TASK-03 | 2 | Completed | A-04 y mosaico (sección 15). Vista previa, cuatro tamaños sin recortes y nueve estados en Visual Studio (AC-04, AC-06 y AC-08). | Ninguna para los AC. | Ninguno. |
+| TASK-06 | 2 | Completed | Matriz A-04 completa, 336 frames y suite 106/106. | Ninguna de A-04. | Ninguno. |
+| TASK-05 | 3 | Completed | A-03 en memoria 22/22 y regresión 128/128 (sección 16). | Ninguna. M-05 registrado en TASK-08. | Ninguno. |
+| TASK-07 | 4 | Completed | Sección 17. Build, 128/128, cobertura y R-01. | Ninguna automatizada. | Ninguno. |
+| TASK-08 | 4 | Completed | Informe manual del usuario en Visual Studio, AC-01 a AC-17 (sección 19). | Ninguna para los AC. | Ninguno. |
 
 Al ejecutar, actualizar esta tabla y añadir registros fechados por tarea/incremento con: revisión de Git y estado local evaluado, entorno, comando o procedimiento, resultado y código de salida, ruta de logs/TRX/Cobertura o evidencia manual, verificaciones pendientes, y vínculo con los AC correspondientes. Para bloqueos incluir origen conocido o incierto, reproducción, impacto, acción necesaria y autorización recibida cuando aplique. Conservar la evidencia de baseline sin sobrescribirla. B-00 es evidencia transversal de ejecución previa, no añade requerimientos ni altera la matriz funcional siguiente.
 ## 5. Matriz de trazabilidad
@@ -293,7 +293,7 @@ Quedan para ejecución, sin ampliar requisitos:
 
 - Ajustar coordenadas y márgenes exactos del dibujo mediante A-04/M-02. Los rasgos están aprobados, pero no existe una imagen de referencia; la revisión visual sigue siendo necesaria.
 - Seleccionar instalación de Visual Studio, arquitectura disponible y cuenta Windows aislada para la verificación. Si no están disponibles, registrar bloqueo manual sin declarar aceptación completa.
-- Confirmar que la referencia transitiva existente a Newtonsoft.Json se resuelve en el proyecto de pruebas al restaurar. Cualquier necesidad de alterar paquetes o proyectos debe justificarse antes de modificar el alcance previsto.
+- La referencia transitiva a Newtonsoft.Json solo resolvió la compilación. La sección 16 documenta el ajuste necesario en MSTest.
 
 ## 9. Fuentes consultadas y estado del entregable
 
@@ -452,3 +452,154 @@ git diff --check
 ```
 
 Se revisaron las diferencias y los archivos sin seguimiento. No se cambió spec.md. Sin nuevos AC marcados como verificados. La presentación todavía usa el dibujo genérico. Quedan pendientes las verificaciones visuales, los recorridos en Visual Studio y la persistencia. No se hicieron commits.
+
+## 15. Incremento 2 — renderizado y verificación del 2026-12-17
+
+El usuario aprobó el incremento 1 y autorizó TASK-03 y TASK-06. Rama feature/capybara, HEAD a1210a6. El único cambio productivo es el caso explícito en CreateSprite y [DrawCapybara](../../../src/Animation/ProceduralSpriteRenderer.cs). Se reutilizaron la escala de 32 unidades, paletas, contornos, pinceles y GetLegPositions. El perfil mira a la izquierda como indica FacesLeftByDefault. La postura baja y las patas recogidas diferencian Sleeping. Happy eleva el cuerpo y cambia la expresión. La amplitud de la zancada depende de las tablas existentes. Se preservan los tiempos, la caché y los demás dibujos.
+
+[CapybaraRenderingTests.cs](../../../test/VSPets.Test/CapybaraRenderingTests.cs) ejecuta WPF en STA con espera acotada y propagación de excepciones. A-04 recorre 3 colores × 4 tamaños × 28 frames repartidos entre 9 estados. Comprueba imágenes congeladas, dimensiones, píxeles visibles y diferencias entre zancadas opuestas en los cinco estados de locomoción. El [control previo](../../../TestResults/Incremento-2/20261217-153500/generic.trx) falló en los tres colores al comparar Walking 1 y 3 en Tiny con el dibujo genérico (salida 1). Con el dibujo propio pasaron los [tres casos focalizados](../../../TestResults/Incremento-2/20261217-153500/focused.trx) sin modificar las pruebas.
+
+[Build Release](../../../TestResults/Incremento-2/20261217-153500/build.log) satisfactorio, incluida la compilación enlazada de benchmarks. [Suite completa](../../../TestResults/Incremento-2/20261217-153500/test-results.trx) de 106 aprobadas, 0 fallidas, 0 omitidas. La comparación de TRX conserva los 103 casos anteriores. [Cobertura global](../../../TestResults/Incremento-2/20261217-153500/d1d654c3-28dd-449e-99a5-11bc40e3ae3a/earroyo_PCVLW11096_2026-12-17.15_37_51.cobertura.xml) de 28,06 % de líneas (1357/4836) y 21,82 % de ramas (290/1329), frente a 25,33 % y 17,59 %. Sin dependencias nuevas. Se reutilizó la restauración anterior. Comandos con permisos puntuales y salida 0 salvo el control previo.
+
+```powershell
+& 'C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe' test\VSPets.Test\VSPets.Test.csproj /v:m /warnaserror /p:Configuration=Release /p:DeployExtension=False
+dotnet test test\VSPets.Test\VSPets.Test.csproj --configuration Release --no-build --no-restore --results-directory TestResults/Incremento-2/20261217-153500 --filter "FullyQualifiedName~CapybaraRenderingTests" --logger "trx;LogFileName=generic.trx"
+& 'C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe' test\VSPets.Test\VSPets.Test.csproj /v:m /warnaserror /p:Configuration=Release /p:DeployExtension=False
+dotnet test test\VSPets.Test\VSPets.Test.csproj --configuration Release --no-build --no-restore --results-directory TestResults/Incremento-2/20261217-153500 --filter "FullyQualifiedName~CapybaraRenderingTests" --logger "trx;LogFileName=focused.trx"
+& 'C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe' VSPets.slnx /v:m /m /warnaserror /p:Configuration=Release /p:DeployExtension=False
+dotnet test test\VSPets.Test\VSPets.Test.csproj --configuration Release --no-build --no-restore --results-directory TestResults/Incremento-2/20261217-153500 --verbosity normal --logger "trx;LogFileName=test-results.trx" --blame-hang --blame-hang-timeout 2m --blame-hang-dump-type none --collect "Code Coverage;Format=Cobertura"
+powershell.exe -NoProfile -STA -File TestResults/Incremento-2/20261217-153500/mosaic.ps1
+git diff --check
+```
+
+El [mosaico de diagnóstico](../../../TestResults/Incremento-2/20261217-153500/capybara.png) se generó con [PowerShell STA](../../../TestResults/Incremento-2/20261217-153500/mosaic.ps1) usando el mismo código de RenderFrame enlazado por benchmarks. La ejecución inicial del script quedó restringida en el sandbox y al cargar directamente VSPets.dll faltaba Microsoft.VisualStudio.Shell.15.0. Se usó el ensamblado enlazado sin ejecutar benchmarks ni añadir recursos al producto. Las filas superiores muestran los frames de 48 px ampliados a 64 px y la última fila muestra Idle a tamaño nativo. En el mosaico se distinguen el perfil, el hocico, los pasos y las posturas sin recortes evidentes. En Tiny disminuye el detalle facial.
+
+A-04 aporta evidencia parcial para AC-04, AC-06 y AC-08. M-02 queda pendiente en Visual Studio para vista previa, ambas orientaciones, legibilidad, temas, escalado y recortes en movimiento. No se verificaron AC completos. Se revisó el diff y git diff --check pasó. El incremento 2 cumple su salida automatizada. Se espera autorización para el incremento 3. TASK-05 sigue Pending.
+
+## 16. Incremento 3 — TASK-05, 2026-12-17
+
+**Evidencia manual preliminar del incremento 2.** El usuario informó que ejecutó F5 en Visual Studio y observó que Capybara funciona correctamente. Aprobó el cierre del incremento 2. No se documentaron todos los recorridos, temas, tamaños o estados. TASK-03 sigue Ready for Verification y TASK-08 permanece Pending.
+
+En feature/capybara, HEAD a1210a6, se añadió [CapybaraPersistenceTests.cs](../../../test/VSPets.Test/CapybaraPersistenceTests.cs). A-03 usa PetData, JsonConvert y PetManager.CreatePet en memoria. Los auxiliares de prueba proyectan los cuatro campos y reaplican nombre y tamaño como en el camino de datos válidos de AddPetAsync. No se accedió a pets.json.
+
+| Evidencia parcial | Casos | Resultado |
+|---|---:|---|
+| AC-12 | 18 | JSON literal basado en PetEnums de 98922b3. Se preservan las 15 especies previas, los 17 colores y los cuatro tamaños con sus valores numéricos originales. |
+| AC-11 | 3 | Cada color recorre los cuatro tamaños. Se compara una colección mixta con JSON esperado independiente, solo Name, PetType, Color y Size. Se comprueba tipo 15, nombre renombrado con acento, reconstrucción por fábrica e identidad nueva. |
+| AC-14 | 1 | Se excluye una instancia por ID de la lista de prueba y se recupera únicamente la restante. La eliminación real del administrador queda pendiente. |
+
+**Ajuste de pruebas.** La primera compilación falló por corchetes faltantes en los nuevos DataRow. Tras corregirlos, el [primer TRX](../../../TestResults/Incremento-3/20261217-154659/focused.trx) registró 22 fallos de carga de Newtonsoft.Json antes de las aserciones. El archivo de assets ofrecía la versión 13.0.3 para compilar y excluía la DLL en ejecución. Se declaró explícitamente esa misma versión solo en [VSPets.Test.csproj](../../../test/VSPets.Test/VSPets.Test.csproj). El proyecto productivo no cambió.
+
+Comandos finales con permisos puntuales, todos con salida 0.
+
+```powershell
+& 'C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe' VSPets.slnx /v:m /t:Restore /p:Configuration=Release
+& 'C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe' VSPets.slnx /v:m /m /warnaserror /p:Configuration=Release /p:DeployExtension=False
+dotnet test test\VSPets.Test\VSPets.Test.csproj --configuration Release --no-build --no-restore --results-directory TestResults/Incremento-3/20261217-154659 --filter "FullyQualifiedName~CapybaraPersistenceTests" --logger "trx;LogFileName=focused-final.trx"
+dotnet test test\VSPets.Test\VSPets.Test.csproj --configuration Release --no-build --no-restore --results-directory TestResults/Incremento-3/20261217-154659 --verbosity normal --logger "trx;LogFileName=test-results.trx" --blame-hang --blame-hang-timeout 2m --blame-hang-dump-type none --collect "Code Coverage;Format=Cobertura"
+git diff --check
+```
+
+[Restauración](../../../TestResults/Incremento-3/20261217-154659/restore.log) y [build Release](../../../TestResults/Incremento-3/20261217-154659/build-final.log) correctos. [Focalizadas](../../../TestResults/Incremento-3/20261217-154659/focused-final.trx) 22/22. [Suite completa](../../../TestResults/Incremento-3/20261217-154659/test-results.trx) 128 aprobadas, 0 fallidas, 0 omitidas. Comparar los TRX por nombre confirmó los 106 casos anteriores más 22 nuevos. [Cobertura global](../../../TestResults/Incremento-3/20261217-154659/715dcd93-8d32-4173-9f58-c7321e823cca/earroyo_PCVLW11096_2026-12-17.15_49_04.cobertura.xml) de líneas 1419/4898 (28,97 %) y ramas 308/1333 (23,11 %), frente a 28,06 % y 21,82 % del incremento 2. Se superan ambos mínimos de CI.
+
+Se revisaron las diferencias y se conservaron los cambios anteriores. Los hashes del renderizador, su prueba y spec.md permanecen intactos. A-03 completa TASK-05 y la evidencia pendiente de TASK-01. Los auxiliares podrían divergir del flujo real si el paquete cambia. M-04/M-05 deberán comprobar eliminación, RememberPets, escritura, cierre y restauración en un perfil aislado. La posible pérdida al cerrar con mascotas ocultas sigue sin reproducirse y fuera del alcance de corrección. No se certifican AC completos por estas pruebas. El incremento 3 cumple su verificación de salida. No se inició el incremento 4 ni se hicieron commits.
+
+## 17. TASK-07 — verificación final del 2026-12-17
+
+Rama feature/capybara, HEAD a1210a6. El usuario aprobó el incremento 3 y Newtonsoft.Json 13.0.3 exclusivamente en MSTest. Se ejecutaron los siguientes comandos desde la raíz, con permisos puntuales para MSBuild y VSTest. Todos finalizaron con salida 0.
+
+```powershell
+& 'C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe' VSPets.slnx /v:m /t:Restore /p:Configuration=Release
+& 'C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\MSBuild.exe' VSPets.slnx /v:m /m /warnaserror /p:Configuration=Release /p:DeployExtension=False
+dotnet test test\VSPets.Test\VSPets.Test.csproj --configuration Release --no-build --no-restore --verbosity normal --results-directory TestResults/Incremento-4/20261217-155435 --logger "trx;LogFileName=test-results.trx" --blame-hang --blame-hang-timeout 2m --blame-hang-dump-type none --collect "Code Coverage;Format=Cobertura"
+git diff HEAD --check
+```
+
+[Restore](../../../TestResults/Incremento-4/20261217-155435/restore.log) al día. [Compilación Release](../../../TestResults/Incremento-4/20261217-155435/build.log) de los tres proyectos con MSBuild 18.13.2, sin despliegue. [TRX](../../../TestResults/Incremento-4/20261217-155435/test-results.trx) con 128 ejecutadas, cero fallidas u omitidas. La comparación por nombre conserva los 84 casos iniciales y suma 44. [Cobertura global](../../../TestResults/Incremento-4/20261217-155435/7632ebb2-705e-4e49-8118-03db1539fb29/earroyo_PCVLW11096_2026-12-17.15_55_10.cobertura.xml) evaluada contra los mínimos del workflow.
+
+| Medición | B-00 | Incremento 3 | TASK-07 | Mínimo CI |
+|---|---:|---:|---:|---:|
+| Aprobadas | 84 | 128 | 128 | — |
+| Líneas | 23,16 % | 28,97 % | 28,97 % (1419/4898) | 20 % |
+| Ramas | 16,19 % | 23,11 % | 23,03 % (307/1333) | 13 % |
+
+Entre las dos últimas ejecuciones cambió la cobertura de una rama de la aserción de color aleatorio en CapybaraTests.cs, línea 41. La comparación de XML localizó ahí la diferencia. La medición global incluye pruebas. No hubo cambios de código ni de pruebas en esta etapa.
+
+### R-01 — revisión de alcance
+
+- Frente a HEAD, se revisaron plan.md, el caso y método específicos de ProceduralSpriteRenderer y la única línea adicional del proyecto de pruebas. Se revisaron aparte CapybaraRenderingTests.cs y CapybaraPersistenceTests.cs, aún sin seguimiento y compilados localmente por el SDK. Deberán incluirse en una futura entrega para reproducir la suite.
+- El modelo, enum, fábrica y pruebas del incremento 1 ya están en HEAD. Frente a B-00 se conserva la numeración 0 a 14 y se añade 15. Se mantienen net48, manifiesto, otras especies, BasePet, opciones, estados, persecución y campos JSON. La única referencia de paquete añadida es la aprobada para MSTest. No se detectaron cambios productivos fuera de alcance.
+- SC-01 a SC-05 tienen evidencia de modelo, fábrica y dibujo. SC-06 y SC-07 tienen evidencia de serialización en memoria y compatibilidad histórica. Para SC-08, AddRandomPetAsync conserva Cat, Dog, Fox, Bear y Axolotl. La restauración usa la fábrica independiente. SC-09 tiene su parte automatizada cubierta y SC-10 se respetó en el diff. Quedan pendientes la integración en el IDE y el ciclo real de persistencia. Sin publicación ni commits.
+
+## 18. TASK-08 — guía de validación manual
+
+Esta guía se preparó durante TASK-07. El F5 preliminar de la sección 16 no bastaba para cerrar los recorridos. Los resultados aportados después se registran por criterio en la sección 19.
+
+### Preparación
+
+Usar una cuenta Windows de prueba aislada, con una copia del árbol actual que incluya los archivos sin seguimiento. La instancia experimental comparte %APPDATA% con las demás instancias de la misma cuenta. No utilizar el pets.json personal. Si falta un entorno aislado, dejar las comprobaciones afectadas pendientes. Abrir VSPets.slnx, seleccionar VSPets como proyecto de inicio en Debug y pulsar F5. Trabajar en la instancia experimental. En Tools → Options → VS Pets → General activar Remember Pets y desactivar Auto-spawn Pet on Startup para distinguir restauración y alta automática. Registrar los valores originales. Al reiniciar, cerrar normalmente la instancia experimental con mascotas visibles y volver a pulsar F5. Esperar la carga escalonada (4 a 10 segundos entre altas).
+
+### M-01 — selector
+
+- AC-01. Abrir Window → Add Pet... y luego clic derecho en una mascota → Add Pet... Confirmar etiqueta Capybara, icono y selección en ambos accesos.
+- AC-16. Anotar cantidad, cambiar especie y color y pulsar Cancel. Deben quedar las mismas mascotas.
+- AC-04. Comprobar que Preview muestra la capibara caminando hacia la derecha y avanza sin desplazarse fuera del panel.
+- AC-02. Confirmar con Add pet una vez por Brown, LightBrown y Gray. Verificar cada alta y su color.
+- AC-03. Agregar con Random. El color debe pertenecer a esa paleta y puede diferir de Preview.
+- AC-05. Pasar el cursor sobre las nuevas mascotas antes de renombrar. Esperar Coco, Mocha, Pebble, Willow, Rio, Hazel, Maple o Puddle. Se admiten repeticiones.
+
+### M-02 — apariencia y estados
+
+- AC-06. Revisar Tiny/Small/Medium/Large (20/26/36/48 px) usando las muestras indicadas abajo. Comprobar en ambos sentidos el cuerpo alargado, hocico romo, orejas redondeadas, patas cortas y ausencia de cola prominente. Registrar recortes o problemas de contraste en temas claro, oscuro y alto contraste. Distinguir recortes de la salida intencional por el borde.
+- AC-08. Registrar individualmente Idle, Walking, Running, Sleeping, Happy, Exiting, Entering, Dragging y Chasing con ayuda de M-03. Verificar animación y transiciones sin errores. Anotar los estados no observados o forzados en el depurador.
+
+### M-03 — interacción y opciones
+
+- AC-07. Comparar caminata y carrera con Pet Speed en Normal y Active. Esperar respuesta al ajuste global y movimiento natural lento con variación individual. La persecución usa la regla común.
+- AC-09. Arrastrar y soltar, hacer doble clic para lanzar la pelota y observar persecución y captura. Agregar otra mascota para un encuentro. Compilar un proyecto descartable en la instancia experimental con éxito y con un error controlado y registrar ambas reacciones.
+- AC-10. Desactivar Enable Idle Animations y Enable Random Behaviors. Comprobar reposo sin balanceo ni gestos aleatorios y comparar con otra especie. Reactivar y comprobar que vuelve el comportamiento común.
+
+### M-04 y M-05 — colección y reinicios
+
+- AC-17. Mantener dos capybaras y un gato. Usar Rename... para distinguirlas como Río y Maple. Ejecutar Hide Pets y Show Pets en la misma sesión. Comparar nombre, especie, color y tamaño.
+- AC-11. Con Remember Pets activo, cerrar normalmente y reabrir. Confirmar los cuatro atributos de la colección mixta. Repetir con los tamaños de las muestras.
+- AC-13 y AC-14. Usar Remove Pet solo en Río. Confirmar que Maple y el gato siguen activos. Reiniciar y confirmar que Río no reaparece. Ejecutar Remove All Pets y reiniciar con generación automática desactivada. Verificar colección vacía. Registrar cada AC por separado.
+- AC-12. Cargar la muestra histórica y confirmar Luna (Cat, Orange, Small) y Rayas (Tiger, Orange, Medium). Con Remember Pets desactivado no se exige restauración.
+
+**Muestras para AC-06, AC-11 y AC-12.** Usarlas después de comprobar la colección creada manualmente. Solo con la instancia experimental cerrada, Remember Pets activado y en el perfil descartable, copiar una muestra por vez como %APPDATA%\VSPets\pets.json de prueba. Reiniciar y comprobar antes de pasar a la siguiente. [Histórica](../../../TestResults/Incremento-4/20261217-155435/manual/historico.json), [Brown](../../../TestResults/Incremento-4/20261217-155435/manual/Brown.json), [LightBrown](../../../TestResults/Incremento-4/20261217-155435/manual/LightBrown.json) y [Gray](../../../TestResults/Incremento-4/20261217-155435/manual/Gray.json). Cada muestra de Capybara contiene cuatro tamaños. Son datos sintéticos locales en TestResults, sin instalación en el perfil del usuario.
+
+### M-06 — inicio automático
+
+- AC-15. Activar Auto-spawn Pet on Startup y Remember Pets. Eliminar todas las mascotas de prueba y reiniciar. Esperar una de las cinco candidatas revisadas en R-01. Agregar y renombrar una Capybara, cerrar con ella visible y reiniciar. Debe restaurarse con su nombre. Una muestra aleatoria sola no demuestra exclusión. Restaurar opciones originales al terminar.
+
+Durante TASK-07 no se ejecutaron estos pasos ni se modificaron perfiles o datos personales.
+
+## 19. TASK-08 — aceptación funcional registrada el 2026-12-17
+
+El usuario informó los siguientes resultados de su validación manual en Visual Studio. Cada fila corresponde a un criterio **verificado**. Los identificadores M vinculan el resultado con la guía de la sección 18.
+
+| Criterio | Recorrido | Resultado informado |
+|---|---|---|
+| AC-01 | M-01 | Capybara aparece en ambas entradas del selector. |
+| AC-02 | M-01 | Se puede crear con los tres colores aprobados. |
+| AC-03 | M-01 | Random genera un color válido. |
+| AC-04 | M-01 | La vista previa tiene apariencia propia y está animada. |
+| AC-05 | M-01 | Los nombres automáticos son válidos. |
+| AC-06 | M-02 | Los cuatro tamaños se renderizan correctamente, sin recortes. |
+| AC-07 | M-03 | La velocidad natural lenta y los ajustes globales funcionan. |
+| AC-08 | M-02 | Los nueve estados presentan un comportamiento correcto. |
+| AC-09 | M-03 | Funcionan el arrastre, la pelota, los encuentros y las reacciones a compilaciones. |
+| AC-10 | M-03 | Se respetan las opciones generales de animación y comportamiento. |
+| AC-11 | M-05 | Se restauran nombre, especie, color y tamaño. |
+| AC-12 | M-05 | Los datos históricos se interpretan correctamente. |
+| AC-13 | M-04 | Se pueden eliminar mascotas individualmente y en conjunto. |
+| AC-14 | M-04, M-05 | Las mascotas eliminadas no reaparecen tras reiniciar. |
+| AC-15 | M-06 | Capybara queda excluida de la generación aleatoria inicial y puede restaurarse. |
+| AC-16 | M-01 | Cancelar el selector no agrega mascotas. |
+| AC-17 | M-04 | Ocultar y mostrar conserva los atributos. |
+
+**Contraste con TASK-07.** La revisión R-01 de AddRandomPetAsync confirma la exclusión de AC-15 independientemente del resultado aleatorio observado. La validación en el IDE complementa las pruebas de fábrica, renderizado y persistencia en memoria, y aporta la evidencia visual y de reinicio que faltaba.
+
+**Alcance de la evidencia.** El informe no indicó versión ni arquitectura de Visual Studio, tema o escala de pantalla. No se acredita por separado cada combinación de color, tamaño, orientación y tema ni el uso de muestras concretas. Se registran los resultados por AC sin inferir pasos adicionales.
+
+**Incidencias y cierre.** El campo de observaciones llegó vacío. No se informaron errores, bloqueos ni criterios sin ejecutar. AC-17 cubre ocultar y mostrar en la misma sesión. El posible problema al cerrar con mascotas ocultas sigue fuera del alcance y no se informó como hallazgo. Con 17/17 criterios verificados y 128/128 pruebas aprobadas en TASK-07, se cumplen las condiciones de cierre funcional. TASK-02, TASK-03 y TASK-08 pasan a Completed.
