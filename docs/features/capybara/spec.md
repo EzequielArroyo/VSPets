@@ -1,5 +1,73 @@
 # Capybara — especificación funcional
 
+## Revisión vigente: White como cuarto color
+
+**Estado:** especificación consolidada aprobada. El usuario respondió «Aprobado» a la solicitud de aprobación del contenido consolidado, incluida la participación de White en Random. Esta decisión aprueba los requerimientos y criterios de esta revisión; no acredita implementación ni verificación. La autorización para documentar se conserva de la solicitud original.
+
+Esta revisión prevalece sobre la línea base histórica incluida más abajo para los puntos que modifica. Conserva los identificadores existentes; agrega SC-11 y AC-18 sin renumerarlos. Las aprobaciones y verificaciones históricas corresponden a la paleta de tres colores y no acreditan White. Los criterios cuyo alcance se amplía quedan aprobados por la decisión actual y su verificación actual es cumple, conforme al cierre registrado abajo.
+
+### Objetivo y contexto
+
+Permitir que los usuarios que agregan Capybara elijan White como cuarto color, junto con Brown, LightBrown y Gray, conservando la integración de la especie.
+
+Discovery comprobó que [Capybara](../../../src/Pets/Capybara.cs) comparte la paleta entre `GetPossibleColors()` y `CreateRandom()`, y que el [selector](../../../src/Controls/PetSelectionDialog.xaml.cs) consume esa paleta. [PetColor.White](../../../src/Models/PetEnums.cs) ya existe con valor 1 y Capybara conserva el valor 15. El [renderizador](../../../src/Animation/ProceduralSpriteRenderer.cs) ya define base blanca, acento y contorno gris. Son evidencias estáticas del soporte existente, no validación visual de esta ampliación.
+
+### Alcance y fuera de alcance
+
+Incluye White en la selección explícita, vista previa, alta, estados y tamaños existentes, ocultar/mostrar y guardado/restauración bajo las condiciones actuales. La inclusión en Random queda aprobada en SC-11.
+
+Se conservan Brown como predeterminado, los nombres, velocidad y comportamientos aprobados. No se incorpora Capybara a la elección aleatoria de especie al iniciar. Quedan fuera nuevos colores adicionales, patrones de pelaje, opciones, estados, cambios generales del renderizador para otras especies, cambios del contrato JSON, dependencias, refactorizaciones y correcciones preexistentes. No se amplían garantías ante datos inválidos, archivos corruptos, cierres abruptos o cierre con mascotas ocultas.
+
+### Requerimientos funcionales y no funcionales
+
+| ID | Tipo | Estado y fuente | Definición vigente para esta revisión |
+|---|---|---|---|
+| SC-02 | Funcional | **Confirmado**: solicitud actual para White; aprobación histórica para colores existentes, Brown predeterminado y nombres. | Admitir exactamente Brown, LightBrown, Gray y White como colores explícitos de Capybara. White es el cuarto color de la lista. Conservar Brown como predeterminado y los nombres aprobados. La elección aleatoria ampliada se define en SC-11. |
+| SC-03 | Funcional | **Confirmado**: integración y condiciones de apariencia aprobadas en la línea base, aplicadas al color solicitado. | Mostrar White en la vista previa animada y en la mascota agregada, con la misma figura reconocible, estados y cuatro tamaños existentes. Mantener legibilidad de silueta y rasgos en los temas claro y oscuro de Visual Studio, incluido Tiny. No se define una nueva referencia artística ni valores RGB obligatorios. |
+| SC-05 | Funcional | **Confirmado**: contrato histórico de interacciones, conservado para White. | Una Capybara White conserva su color al ocultarse y volver a mostrarse en la misma sesión; mantiene las interacciones existentes. |
+| SC-06 | Funcional | **Confirmado**: contrato histórico de persistencia, conservado para White. | Con RememberPets activo y guardado correcto, restaurar una Capybara White con su especie, color, nombre y tamaño, incluso en colecciones mixtas. |
+| SC-07 | No funcional | **Confirmado**: línea base y AGENTS.md. | Preservar datos anteriores, valores numéricos de enums, contrato JSON, net48 y comportamiento de otras mascotas. No exigir reconocimiento de Capybara por versiones anteriores a la especie. |
+| SC-08 | Límite funcional | **Confirmado**: exclusión explícita histórica y AGENTS.md. | Mantener fuera de las candidatas de especie aleatoria al iniciar a Capybara; permitir restaurarla desde datos guardados. |
+| SC-09 | Verificación | **Confirmado**: alcance histórico de validación, aplicable a la ampliación. | Incluir White en la validación automatizada de paleta, creación, renderizado y persistencia; acompañarla con revisión visual en Visual Studio. Cubrir pertenencia a la paleta aleatoria ampliada conforme a SC-11. Los resultados anteriores no verifican esta revisión. |
+| SC-11 | Funcional | **Confirmado**: aprobación explícita actual del usuario («Aprobado»), incluida la participación de White en Random. | Incluir White entre los colores elegibles de Random para Capybara, junto con los tres actuales. No exigir observar todos los colores en una cantidad fija de intentos ni coincidencia entre vista previa aleatoria y mascota final. |
+
+SC-01, SC-04 y SC-10 permanecen **confirmados** por la aprobación histórica, sin cambios de significado. No se agregan objetivos cuantitativos de rendimiento ni una arquitectura nueva.
+
+### Criterios de aceptación vigentes para la ampliación
+
+Todos los criterios de esta tabla tienen **aprobación aprobado**, sustentada en la respuesta explícita del usuario «Aprobado» al contenido consolidado, y verificación actual según la matriz enlazada al final de esta revisión. La aprobación incluye los escenarios detallados y SC-11. SC-09 se comprueba mediante evidencia automatizada y visual asociada a los criterios pertinentes; leer las pruebas existentes no satisface esa condición.
+
+| ID | Given / When / Then | Requerimientos | Aprobación | Verificación |
+|---|---|---|---|---|
+| AC-02 | **Given** Capybara y uno de sus cuatro colores explícitos seleccionado, **When** se confirma el alta desde cualquiera de las entradas existentes al selector, **Then** la mascota agregada conserva ese color, incluido White. | SC-01, SC-02, SC-09 | Aprobado | Cumple |
+| AC-03 | **Given** Capybara con Random, **When** se elige el color de la vista previa o del alta, **Then** White es elegible junto con Brown, LightBrown y Gray y el resultado pertenece a esos cuatro; no se exige coincidencia entre ambas elecciones ni aparición de todos en un número fijo de intentos. | SC-02, SC-03, SC-09, SC-11 | Aprobado | Cumple |
+| AC-04 | **Given** Capybara White seleccionada, **When** transcurre el tiempo en la vista previa, **Then** se muestra blanca y su animación avanza conservando la figura de Capybara. | SC-03, SC-09 | Aprobado | Cumple |
+| AC-06 | **Given** Capybara White en cada tamaño existente y temas claro y oscuro, **When** se visualiza, **Then** conserva dimensiones y figura sin recortes involuntarios, con silueta y rasgos distinguibles, incluido Tiny. | SC-03, SC-09 | Aprobado | Cumple |
+| AC-08 | **Given** Capybara White activa, **When** entra en cada estado existente, **Then** se representa con el color elegido y responde sin estados nuevos ni errores específicos del color. | SC-03, SC-04, SC-09 | Aprobado | Cumple |
+| AC-11 | **Given** RememberPets activo y una colección mixta guardada correctamente con Capybara White, **When** se restaura, **Then** conserva White, especie, nombre y cada tamaño existente. Con RememberPets desactivado no se exige restauración. | SC-06, SC-09 | Aprobado | Cumple |
+| AC-17 | **Given** una Capybara White activa, **When** se oculta y vuelve a mostrar en la misma sesión, **Then** conserva especie, White, nombre y tamaño. | SC-05 | Aprobado | Cumple |
+| AC-18 | **Given** Capybara seleccionada, **When** se muestran los colores explícitos, **Then** aparecen Brown, LightBrown, Gray y White en ese orden, sin duplicados, además de Random. **Given** construcción con color predeterminado, **When** se crea Capybara, **Then** sigue siendo Brown. | SC-02, SC-09 | Aprobado | Cumple |
+
+AC-01, AC-05, AC-07, AC-09, AC-10, AC-12 a AC-16 conservan su significado y aprobación histórica. Para evaluar una versión que incorpore White, su estado actual es **cumple** según la matriz y la confirmación manual registradas: en particular AC-12 cubre compatibilidad de datos anteriores (SC-07) y AC-15 mantiene la exclusión de especie aleatoria inicial (SC-08). La evidencia histórica queda preservada abajo, sin atribuirla a una nueva versión.
+
+### Resolución de decisiones y límites de verificación
+
+- SC-11 aprobado: Random puede producir White junto con Brown, LightBrown y Gray. No queda pendiente esta decisión funcional.
+- Contenido consolidado y criterios revisados aprobados por la respuesta explícita del usuario «Aprobado». No quedan decisiones de aprobación pendientes para esta revisión; la verificación sigue pendiente.
+- No se modificaron código ni pruebas; no se ejecutaron compilación, pruebas ni revisión visual. No hay evidencia de cumplimiento de White. Las pruebas actuales de Capybara enumeran tres colores y las de persistencia reproducen el recorrido en memoria.
+- El workflow `.github/workflows/build.yaml` citado por documentación previa no está disponible en el checkout examinado; no se afirma haber comprobado su configuración actual.
+- Los estados de cumplimiento de la línea base se conservan como registro histórico, sin revalidarlos. Esta revisión no autoriza Planning, implementación ni commits.
+
+---
+
+### Verificación actual registrada
+
+La evaluación sobre HEAD `03f05051b70fd870fe66f47fd9760ef9fd2c4faa` más cambios locales White se complementó con la confirmación del usuario «TasK-12 satisfactoria.». **AC-01 a AC-18 cumplen** y conservan aprobación **aprobado**. La [matriz de cierre](plan.md#matriz-de-aceptación-de-la-versión-evaluada) relaciona los criterios con las 131 pruebas correctas, cobertura, revisión estática y validación manual informada por el usuario. Esta última no fue observada directamente por el agente ni se acompañó de capturas o resultados desglosados. TASK-12 queda completada y el alcance funcional cerrado. Las afirmaciones anteriores de ausencia de evidencia describen las etapas previas, no el estado final.
+
+# Línea base histórica — paleta de tres colores
+
+Lo que sigue conserva el documento anterior y sus identificadores y estados. Sus afirmaciones de aprobación, verificación y ausencia de pendientes se refieren exclusivamente a la línea base de tres colores; la revisión vigente de arriba determina el estado de la ampliación White.
+
 Estado: **especificación consolidada aprobada**. Persistido el 2026-12-17 a partir de Discovery y Specification. **Fecha de aprobación: 2026-12-17.** El desarrollador aprobó explícitamente la especificación consolidada, incluidas las decisiones funcionales propuestas, los criterios de aceptación pendientes y los límites de alcance documentados. Esta aprobación no acredita implementación ni verificación.
 
 Se conservan los identificadores **SC-01 a SC-10** y **AC-01 a AC-17**, todos aprobados. Las clasificaciones anteriores Confirmado (origen) y Pendiente distinguían requisitos recibidos de propuestas; la aprobación explícita abarca ambos. La aprobación del contenido y su verificación son estados independientes: **los 17 criterios están verificados según la evidencia de TASK-07 y TASK-08**.

@@ -23,6 +23,7 @@ public class CapybaraTests
     [DataRow(PetColor.Brown)]
     [DataRow(PetColor.LightBrown)]
     [DataRow(PetColor.Gray)]
+    [DataRow(PetColor.White)]
     public void CreatePet_Capybara_PreservesSelectedColor(PetColor color)
     {
         using IPet pet = PetManager.Instance.CreatePet(CapybaraType, color);
@@ -38,7 +39,7 @@ public class CapybaraTests
         using IPet pet = PetManager.Instance.CreatePet(CapybaraType, null);
 
         Assert.AreEqual(CapybaraType, pet.PetType);
-        Assert.IsTrue(pet.Color is PetColor.Brown or PetColor.LightBrown or PetColor.Gray);
+        Assert.IsTrue(pet.Color is PetColor.Brown or PetColor.LightBrown or PetColor.Gray or PetColor.White);
     }
 
     [TestMethod]
@@ -69,12 +70,12 @@ public class CapybaraTests
     public void GetPossibleColors_ProtectsApprovedPalette()
     {
         using var pet = new Capybara();
-        PetColor[] expected = [PetColor.Brown, PetColor.LightBrown, PetColor.Gray];
+        PetColor[] expected = [PetColor.Brown, PetColor.LightBrown, PetColor.Gray, PetColor.White];
         PetColor[] colors = pet.GetPossibleColors();
 
-        CollectionAssert.AreEquivalent(expected, colors);
+        CollectionAssert.AreEqual(expected, colors);
         colors[0] = PetColor.Pink;
-        CollectionAssert.AreEquivalent(expected, pet.GetPossibleColors());
+        CollectionAssert.AreEqual(expected, pet.GetPossibleColors());
     }
 
     [TestMethod]

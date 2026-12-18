@@ -48,6 +48,7 @@ public class CapybaraPersistenceTests
     [DataRow(PetColor.Brown, 2)]
     [DataRow(PetColor.LightBrown, 5)]
     [DataRow(PetColor.Gray, 3)]
+    [DataRow(PetColor.White, 1)]
     public void MixedCollection_RoundTripsAllSizesAndNames(PetColor color, int colorCode)
     {
         using var cat = new Cat(PetColor.Orange, "Luna");

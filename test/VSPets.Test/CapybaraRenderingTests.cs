@@ -15,6 +15,7 @@ public class CapybaraRenderingTests
     [DataRow(PetColor.Brown)]
     [DataRow(PetColor.LightBrown)]
     [DataRow(PetColor.Gray)]
+    [DataRow(PetColor.White)]
     public void RenderFrame_AllStatesHaveVisibleFrozenFramesAndMovingLegs(PetColor color)
     {
         ExceptionDispatchInfo? failure = null;

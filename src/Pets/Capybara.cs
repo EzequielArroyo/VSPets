@@ -11,7 +11,7 @@ namespace VSPets.Pets
         ];
 
         private static readonly PetColor[] _colors =
-            [PetColor.Brown, PetColor.LightBrown, PetColor.Gray];
+            [PetColor.Brown, PetColor.LightBrown, PetColor.Gray, PetColor.White];
 
         private static readonly Random _random = new();
 
