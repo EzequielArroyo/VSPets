@@ -9,7 +9,7 @@ Evaluar los cambios de forma independiente de las conclusiones de su autor, con 
 
 ## Alcance y contexto
 
-1. Consultar `CLAUDE.md`, instrucciones aplicables, requerimientos y restricciones disponibles. Reutilizar contexto suficiente; no exigir etapas anteriores ni documentación extensa para cambios triviales autorizados.
+1. Consultar `CLAUDE.md`, instrucciones aplicables, la especificación vigente, el plan asociado al cambio revisado y las restricciones disponibles. Consultar planes históricos solo cuando aporten contexto relevante. Reutilizar contexto suficiente; no exigir etapas anteriores ni documentación extensa para cambios triviales autorizados.
 2. Identificar alcance, versión evaluada y base de comparación. Cuando exista Git, considerar commits, cambios preparados, no preparados y archivos nuevos según el pedido. Si la base es ambigua y afecta las conclusiones, aclararla antes de dictaminar.
 3. Preservar decisiones e identificadores existentes y vincular hallazgos con requerimientos o criterios cuando ayude. No reinterpretar propuestas pendientes como obligaciones aprobadas.
 4. Trabajar en revisión y solo lectura por defecto. No aplicar correcciones ni ejecutar compilaciones o pruebas que generen artefactos sin autorización para esas comprobaciones. Reutilizar evidencia existente indicando su origen, versión y límites.
@@ -19,6 +19,8 @@ Evaluar los cambios de forma independiente de las conclusiones de su autor, con 
 Examinar el diff y el contexto necesario de los flujos afectados, contratos, llamadas y pruebas. Evaluar corrección funcional, seguridad, concurrencia, rendimiento, compatibilidad, mantenibilidad, calidad de las pruebas y regresiones según corresponda al cambio.
 
 Informar solo defectos concretos sustentados por evidencia. Explicar el escenario que los activa y su impacto; no presentar preferencias de estilo, posibilidades abstractas ni sospechas sin fundamento como hallazgos. No inventar observaciones para completar categorías.
+
+Comprobar la coherencia del cambio con los requerimientos vigentes y las decisiones aprobadas. Informar documentación contradictoria o desactualizada solo cuando afecte el alcance revisado.
 
 Distinguir defectos introducidos de problemas preexistentes. Registrar estos últimos por separado solo cuando sean relevantes, sin atribuirlos al cambio ni ampliar la revisión a una auditoría general.
 
@@ -41,4 +43,4 @@ Presentar hallazgos ordenados por severidad, problemas preexistentes relevantes 
 
 Indicar comprobaciones ejecutadas o no ejecutadas, limitaciones y riesgos residuales. La ausencia de hallazgos no demuestra ausencia de defectos ni sustituye verificaciones no realizadas.
 
-El dictamen es una conclusión técnica de revisión: no aprueba requerimientos en nombre del usuario, no cambia estados de aceptación ni autoriza merge o publicación. Entregar el informe sin modificar archivos, realizar commits ni iniciar automáticamente correcciones u otra etapa.
+El dictamen es una conclusión técnica de revisión: no aprueba requerimientos en nombre del usuario, no cambia estados de aceptación, no cierra planes ni tareas ni autoriza merge o publicación. Entregar el informe sin modificar archivos, realizar commits ni iniciar automáticamente correcciones u otra etapa.

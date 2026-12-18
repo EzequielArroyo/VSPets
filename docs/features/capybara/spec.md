@@ -62,7 +62,7 @@ AC-01, AC-05, AC-07, AC-09, AC-10, AC-12 a AC-16 conservan su significado y apro
 
 ### Verificación actual registrada
 
-La evaluación sobre HEAD `03f05051b70fd870fe66f47fd9760ef9fd2c4faa` más cambios locales White se complementó con la confirmación del usuario «TasK-12 satisfactoria.». **AC-01 a AC-18 cumplen** y conservan aprobación **aprobado**. La [matriz de cierre](plan.md#matriz-de-aceptación-de-la-versión-evaluada) relaciona los criterios con las 131 pruebas correctas, cobertura, revisión estática y validación manual informada por el usuario. Esta última no fue observada directamente por el agente ni se acompañó de capturas o resultados desglosados. TASK-12 queda completada y el alcance funcional cerrado. Las afirmaciones anteriores de ausencia de evidencia describen las etapas previas, no el estado final.
+La evaluación sobre HEAD `03f05051b70fd870fe66f47fd9760ef9fd2c4faa` más cambios locales White se complementó con la confirmación del usuario «TasK-12 satisfactoria.». **AC-01 a AC-18 cumplen** y conservan aprobación **aprobado**. La [matriz de cierre](plans/002-white-color.md#matriz-de-aceptación-de-la-versión-evaluada) relaciona los criterios con las 131 pruebas correctas, cobertura, revisión estática y validación manual informada por el usuario. Esta última no fue observada directamente por el agente ni se acompañó de capturas o resultados desglosados. TASK-12 queda completada y el alcance funcional cerrado. Las afirmaciones anteriores de ausencia de evidencia describen las etapas previas, no el estado final.
 
 # Línea base histórica — paleta de tres colores
 
@@ -125,7 +125,7 @@ No se definieron objetivos cuantitativos de CPU, memoria o tiempos. No deben inv
 
 ## Criterios de aceptación Given/When/Then
 
-Los 17 criterios fueron **aprobados el 2026-12-17**. La verificación se registró por separado el 2026-12-17 con los resultados de Visual Studio aportados por el usuario y las comprobaciones de TASK-07. Ver [plan de Capybara](plan.md), secciones 17 y 19.
+Los 17 criterios fueron **aprobados el 2026-12-17**. La verificación se registró por separado el 2026-12-17 con los resultados de Visual Studio aportados por el usuario y las comprobaciones de TASK-07. Ver [plan de Capybara](plans/001-initial-implementation.md), secciones 17 y 19.
 
 | ID | Aprobación | Verificación | Given / When / Then | Requerimientos |
 |---|---|---|---|---|
@@ -184,4 +184,4 @@ La aprobación explícita del 2026-12-17 resuelve las decisiones pendientes del 
 4. **Decisiones funcionales y compatibilidad:** quedan aprobados nombres, paleta, saludo, emoji, parámetros heredados, apariencia, límites de persistencia y dirección de compatibilidad descritos en este documento.
 5. **Criterios de aceptación y validación:** AC-01 a AC-17 y el alcance detallado de validación están aprobados. Los 17 criterios cuentan con evidencia de verificación en TASK-08.
 
-La aceptación funcional cumple las condiciones de cierre del [plan](plan.md), sección 19. No quedan criterios pendientes.
+La aceptación funcional cumple las condiciones de cierre del [plan](plans/001-initial-implementation.md), sección 19. No quedan criterios pendientes.

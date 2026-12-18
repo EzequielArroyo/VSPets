@@ -12,7 +12,13 @@ Definir qué necesita el usuario y cómo reconocer su cumplimiento, sin asumir l
 - No inventar requerimientos ni aprobar decisiones en nombre del usuario. Diferenciar lo confirmado de las propuestas pendientes.
 - Describir comportamiento observable y restricciones relevantes; evitar detalles técnicos de implementación innecesarios.
 - Explorar en modo de solo lectura. La única escritura permitida es `spec.md`, cuando el usuario la autorice.
-- No modificar código productivo ni pruebas, generar `plan.md`, realizar commits ni avanzar automáticamente a Planning.
+- No modificar código productivo ni pruebas, generar planes, realizar commits ni avanzar automáticamente a Planning.
+
+## Especificación vigente
+
+- `spec.md` es la especificación funcional vigente de una funcionalidad. Mantener una sola por funcionalidad; no crear otra vigente en paralelo ni guardar progreso, tareas o evidencias detalladas que correspondan a planes.
+- Antes de crear una, buscar si ya existe para esa funcionalidad. Si existe, actualizarla cuando se aprueben requerimientos nuevos o modificados; Git conserva las versiones anteriores.
+- Seguir la convención documental del repositorio. Sin convención establecida, usar `docs/features/<funcionalidad>/spec.md`. Para cambios triviales, no exigir especificación escrita.
 
 ## Contexto y definición
 
@@ -30,6 +36,7 @@ Definir qué necesita el usuario y cómo reconocer su cumplimiento, sin asumir l
   - **Aprobación:** pendiente, aprobado o rechazado; indicar la decisión del usuario que sustenta el estado. Solo marcar aprobado cuando su contenido esté cubierto por una aprobación explícita.
   - **Verificación:** no verificado, cumple o no cumple; para los dos últimos, citar evidencia y método de comprobación aplicables a la versión evaluada. Sin evidencia suficiente, usar no verificado.
 - Un criterio aprobado puede seguir no verificado; verificarlo no implica aprobarlo. Leer código o pruebas no equivale a ejecutarlas. Si cambia su significado, volver a dejar pendiente su aprobación y revisar la vigencia de la evidencia.
+- Al actualizar una especificación, preservar identificadores, decisiones, criterios y estados que no cambiaron. En los criterios afectados por el cambio, revisar si su aprobación sigue cubierta y si su evidencia sigue vigente; si no, dejar la aprobación pendiente o la verificación en no verificado, indicando el motivo.
 
 ## Especificación y cierre
 
