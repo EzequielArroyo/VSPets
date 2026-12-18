@@ -2,7 +2,7 @@
 
 Fecha de contraste con el código: 2026-12-17. Documento descriptivo derivado de Discovery general y específico; no propone una arquitectura nueva ni un plan de cambios.
 
-**Hecho comprobado** significa observado en fuentes o configuración. **Inferencia** significa una interpretación o consecuencia deducida, sin reproducción en ejecución. No se ejecutaron la aplicación, compilaciones, pruebas ni benchmarks para esta documentación. Las reglas de trabajo y los comandos están en [AGENTS.md](../AGENTS.md); no se duplican aquí.
+**Hecho comprobado** significa observado en fuentes o configuración. **Inferencia** significa una interpretación o consecuencia deducida, sin reproducción en ejecución. No se ejecutaron la aplicación, compilaciones, pruebas ni benchmarks para esta documentación. Las reglas de trabajo y los comandos están en [CLAUDE.md](../CLAUDE.md); no se duplican aquí.
 
 ## Solución, tecnologías y dependencias
 

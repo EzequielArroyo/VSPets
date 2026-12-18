@@ -17,7 +17,7 @@ Comprender la arquitectura y el comportamiento actuales sin asumir un lenguaje, 
 
 ## Exploración
 
-1. Consultar las instrucciones aplicables del repositorio, incluidos `AGENTS.md` y las reglas de los directorios explorados. Reutilizar las ya disponibles en contexto.
+1. Consultar las instrucciones aplicables del repositorio, incluidos `CLAUDE.md` y las reglas de los directorios explorados. Reutilizar las ya disponibles en contexto.
 2. Localizar documentación arquitectónica existente: README, diagramas, decisiones de arquitectura y documentación enlazada pertinente. Recuperar solo lo relevante y contrastarlo con código y configuración; señalar discrepancias o fuentes inaccesibles.
 3. Delimitar los componentes a explorar mediante el árbol de archivos, manifiestos y búsquedas dirigidas. Leer fragmentos y símbolos relevantes; evitar recorrer todo el repositorio, cargar archivos completos innecesarios o releer evidencia disponible.
 4. Identificar responsabilidades, puntos de entrada, dependencias internas y externas, dirección de las llamadas o eventos y contratos de datos. Seguir dependencias adicionales solo cuando expliquen el comportamiento o una restricción del alcance.

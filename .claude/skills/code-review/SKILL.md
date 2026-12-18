@@ -9,7 +9,7 @@ Evaluar los cambios de forma independiente de las conclusiones de su autor, con 
 
 ## Alcance y contexto
 
-1. Consultar `AGENTS.md`, instrucciones aplicables, requerimientos y restricciones disponibles. Reutilizar contexto suficiente; no exigir etapas anteriores ni documentación extensa para cambios triviales autorizados.
+1. Consultar `CLAUDE.md`, instrucciones aplicables, requerimientos y restricciones disponibles. Reutilizar contexto suficiente; no exigir etapas anteriores ni documentación extensa para cambios triviales autorizados.
 2. Identificar alcance, versión evaluada y base de comparación. Cuando exista Git, considerar commits, cambios preparados, no preparados y archivos nuevos según el pedido. Si la base es ambigua y afecta las conclusiones, aclararla antes de dictaminar.
 3. Preservar decisiones e identificadores existentes y vincular hallazgos con requerimientos o criterios cuando ayude. No reinterpretar propuestas pendientes como obligaciones aprobadas.
 4. Trabajar en revisión y solo lectura por defecto. No aplicar correcciones ni ejecutar compilaciones o pruebas que generen artefactos sin autorización para esas comprobaciones. Reutilizar evidencia existente indicando su origen, versión y límites.

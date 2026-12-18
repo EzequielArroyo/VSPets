@@ -9,7 +9,7 @@ Comprobar objetivamente una implementación, con verificaciones proporcionales a
 
 ## Preparación
 
-1. Consultar `AGENTS.md`, instrucciones aplicables, criterios de aceptación, plan y verificaciones previstas. Reutilizar contexto suficiente sin exigir etapas anteriores ni documentos para un trabajo ya autorizado.
+1. Consultar `CLAUDE.md`, instrucciones aplicables, criterios de aceptación, plan y verificaciones previstas. Reutilizar contexto suficiente sin exigir etapas anteriores ni documentos para un trabajo ya autorizado.
 2. Delimitar lo evaluado y preservar decisiones e identificadores existentes. Separar criterios aprobados de propuestas pendientes; comprobar una propuesta no la convierte en requerimiento confirmado.
 3. Identificar la versión evaluada: commit y cambios locales relevantes, incluidos archivos nuevos, si existe Git; de otro modo, una instantánea o identificación reproducible de los archivos. Registrar entorno y configuración que condicionen los resultados.
 4. Recuperar la línea base disponible y los comandos y umbrales documentados. Comprobar que la comparación sea válida; sin línea base, indicar que un fallo actual no demuestra por sí solo una regresión.

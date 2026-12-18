@@ -9,7 +9,7 @@ Definir cómo realizar el alcance aprobado, con detalle proporcional a su comple
 
 ## Contexto y límites
 
-- Consultar `AGENTS.md`, las instrucciones aplicables, la especificación y el Discovery disponibles. Reutilizar contexto suficiente de la conversación; no exigir documentos ni etapas anteriores para trabajo ya autorizado.
+- Consultar `CLAUDE.md`, las instrucciones aplicables, la especificación y el Discovery disponibles. Reutilizar contexto suficiente de la conversación; no exigir documentos ni etapas anteriores para trabajo ya autorizado.
 - Comprobar qué requerimientos están confirmados y qué criterios están aprobados, junto con la decisión que los respalda. No convertir propuestas pendientes en compromisos; aislar las tareas dependientes de decisiones no resueltas.
 - Preservar decisiones e identificadores existentes, incluidos `RF-001`, `RNF-001` y `CA-001`. No modificar requerimientos ni aprobar el plan en nombre del usuario.
 - Explorar en solo lectura. No implementar ni ejecutar comandos que alteren estado; la única escritura permitida es `plan.md` cuando esté autorizada.

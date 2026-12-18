@@ -39,7 +39,7 @@ Orden: TASK-09 → preparación de TASK-10 → TASK-11 (habilita cierre de TASK-
 
 La evidencia previa de TASK-07/TASK-08 corresponde a la paleta de tres colores y no se ha revalidado. Capturar una ejecución inicial y otra final identificando el código y entorno reales. Preservar cambios locales, incluida la especificación aprobada; no hacer reset, stash, commits ni limpiezas automáticas. No se ejecutó esta captura durante Planning.
 
-Comandos de referencia desde la raíz, tomados de AGENTS.md; usar directorios distintos para la evidencia inicial y final, por ejemplo `TestResults/White/Baseline/<ejecucion>` y `TestResults/White/Final/<ejecucion>`, sustituyendo `<directorio-de-resultados>`:
+Comandos de referencia desde la raíz, tomados de CLAUDE.md; usar directorios distintos para la evidencia inicial y final, por ejemplo `TestResults/White/Baseline/<ejecucion>` y `TestResults/White/Final/<ejecucion>`, sustituyendo `<directorio-de-resultados>`:
 
 ```powershell
 msbuild VSPets.slnx /v:m /t:Restore /p:Configuration=Release
@@ -49,7 +49,7 @@ dotnet test test\VSPets.Test\VSPets.Test.csproj --configuration Release --no-bui
 
 Confirmar herramientas durante TASK-09; si `msbuild` no está en PATH, localizar la instalación existente y registrar el ejecutable utilizado sin cambiar paquetes ni framework. Ejecutar las etapas en orden. Para este cambio basta una suite completa tras el cambio, que incluye los casos específicos; repetirla solo ante modificaciones o fallos que lo justifiquen.
 
-AGENTS.md documenta mínimos de cobertura de **20 % de líneas y 13 % de ramas**. Calcular y registrar ambos sobre el Cobertura generado; `dotnet test` no aplica esos umbrales por sí solo. El workflow citado no está disponible en el checkout examinado: no presumir ejecución de CI ni inventar su algoritmo de agregación. Si no puede obtenerse una medición comparable, registrar la limitación y dejar pendiente esa comprobación. No ejecutar benchmarks ni publicar la extensión.
+CLAUDE.md documenta mínimos de cobertura de **20 % de líneas y 13 % de ramas**. Calcular y registrar ambos sobre el Cobertura generado; `dotnet test` no aplica esos umbrales por sí solo. El workflow citado no está disponible en el checkout examinado: no presumir ejecución de CI ni inventar su algoritmo de agregación. Si no puede obtenerse una medición comparable, registrar la limitación y dejar pendiente esa comprobación. No ejecutar benchmarks ni publicar la extensión.
 
 ### Validación manual de TASK-12
 
@@ -165,7 +165,7 @@ Se conserva a continuación el plan anterior y sus estados, referencias y result
 Estado: **aprobado**. Fecha de aprobación: **2026-12-17**. Incremento 1 cerrado tras revisión y verificación. Incremento 2 aprobado por el usuario. El 2026-12-17 el usuario aprobó el cierre del incremento 3 y la referencia explícita a Newtonsoft.Json 13.0.3 exclusivamente en VSPets.Test. Autorizó TASK-07 y la preparación de TASK-08. TASK-08 completada. Los 17 criterios están verificados (sección 19).
 Fecha de elaboración: **2026-12-17**.
 Fuente funcional: [especificación aprobada](spec.md), aprobada el 2026-12-17.
-Instrucciones: [AGENTS.md](../../../AGENTS.md). Contexto: [arquitectura](../../architecture.md).
+Instrucciones: [CLAUDE.md](../../../CLAUDE.md). Contexto: [arquitectura](../../architecture.md).
 
 TASK-00 terminó en la sección 11. La sección 12 registra Red. En Red todavía no se había verificado ningún AC. La sección 13 registra Green. La sección 14 registra la revisión y el cierre de TASK-04.
 
@@ -459,9 +459,9 @@ Quedan para ejecución, sin ampliar requisitos:
 
 ## 9. Fuentes consultadas y estado del entregable
 
-Se consultaron AGENTS.md, docs/architecture.md, docs/features/capybara/spec.md, .editorconfig y las instrucciones Toolkit de .github/instructions/vsixtoolkit.instructions.md; la solución, proyectos productivo/MSTest/benchmarks, manifiesto y workflow; PetEnums, PetState, BasePet, Cat, Bear, PetBehaviorSettings, PetManager, PetPersistenceService, VSPetsPackage, General, StatusBarInjector, selector, PetControl y ProceduralSpriteRenderer; PetCreationTests, BasePetTests y configuración DoNotParallelize. La revisión abarca lecturas completas y secciones relevantes; no constituye auditoría exhaustiva del repositorio.
+Se consultaron CLAUDE.md, docs/architecture.md, docs/features/capybara/spec.md, .editorconfig y las instrucciones Toolkit de .github/instructions/vsixtoolkit.instructions.md; la solución, proyectos productivo/MSTest/benchmarks, manifiesto y workflow; PetEnums, PetState, BasePet, Cat, Bear, PetBehaviorSettings, PetManager, PetPersistenceService, VSPetsPackage, General, StatusBarInjector, selector, PetControl y ProceduralSpriteRenderer; PetCreationTests, BasePetTests y configuración DoNotParallelize. La revisión abarca lecturas completas y secciones relevantes; no constituye auditoría exhaustiva del repositorio.
 
-Durante Planning y su refinamiento solo se modificó este documento y TASK-00 no se ejecutó. Posteriormente se aprobó el plan y se autorizó TASK-00: sus resultados parciales constan en la sección 10. Se revisará la coherencia de IDs, dependencias y cobertura de la matriz, y se comprobará que spec.md, AGENTS.md y architecture.md permanezcan intactos respecto del inicio de esta tarea.
+Durante Planning y su refinamiento solo se modificó este documento y TASK-00 no se ejecutó. Posteriormente se aprobó el plan y se autorizó TASK-00: sus resultados parciales constan en la sección 10. Se revisará la coherencia de IDs, dependencias y cobertura de la matriz, y se comprobará que spec.md, CLAUDE.md y architecture.md permanezcan intactos respecto del inicio de esta tarea.
 
 **El primer intento se documenta en la sección 10 y la resolución en la sección 11.**
 ## 10. Primer intento B-00 — 2026-12-17

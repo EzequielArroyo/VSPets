@@ -26,8 +26,8 @@ Se conservan Brown como predeterminado, los nombres, velocidad y comportamientos
 | SC-03 | Funcional | **Confirmado**: integración y condiciones de apariencia aprobadas en la línea base, aplicadas al color solicitado. | Mostrar White en la vista previa animada y en la mascota agregada, con la misma figura reconocible, estados y cuatro tamaños existentes. Mantener legibilidad de silueta y rasgos en los temas claro y oscuro de Visual Studio, incluido Tiny. No se define una nueva referencia artística ni valores RGB obligatorios. |
 | SC-05 | Funcional | **Confirmado**: contrato histórico de interacciones, conservado para White. | Una Capybara White conserva su color al ocultarse y volver a mostrarse en la misma sesión; mantiene las interacciones existentes. |
 | SC-06 | Funcional | **Confirmado**: contrato histórico de persistencia, conservado para White. | Con RememberPets activo y guardado correcto, restaurar una Capybara White con su especie, color, nombre y tamaño, incluso en colecciones mixtas. |
-| SC-07 | No funcional | **Confirmado**: línea base y AGENTS.md. | Preservar datos anteriores, valores numéricos de enums, contrato JSON, net48 y comportamiento de otras mascotas. No exigir reconocimiento de Capybara por versiones anteriores a la especie. |
-| SC-08 | Límite funcional | **Confirmado**: exclusión explícita histórica y AGENTS.md. | Mantener fuera de las candidatas de especie aleatoria al iniciar a Capybara; permitir restaurarla desde datos guardados. |
+| SC-07 | No funcional | **Confirmado**: línea base y CLAUDE.md. | Preservar datos anteriores, valores numéricos de enums, contrato JSON, net48 y comportamiento de otras mascotas. No exigir reconocimiento de Capybara por versiones anteriores a la especie. |
+| SC-08 | Límite funcional | **Confirmado**: exclusión explícita histórica y CLAUDE.md. | Mantener fuera de las candidatas de especie aleatoria al iniciar a Capybara; permitir restaurarla desde datos guardados. |
 | SC-09 | Verificación | **Confirmado**: alcance histórico de validación, aplicable a la ampliación. | Incluir White en la validación automatizada de paleta, creación, renderizado y persistencia; acompañarla con revisión visual en Visual Studio. Cubrir pertenencia a la paleta aleatoria ampliada conforme a SC-11. Los resultados anteriores no verifican esta revisión. |
 | SC-11 | Funcional | **Confirmado**: aprobación explícita actual del usuario («Aprobado»), incluida la participación de White en Random. | Incluir White entre los colores elegibles de Random para Capybara, junto con los tres actuales. No exigir observar todos los colores en una cantidad fija de intentos ni coincidencia entre vista previa aleatoria y mascota final. |
 
@@ -72,7 +72,7 @@ Estado: **especificación consolidada aprobada**. Persistido el 2026-12-17 a par
 
 Se conservan los identificadores **SC-01 a SC-10** y **AC-01 a AC-17**, todos aprobados. Las clasificaciones anteriores Confirmado (origen) y Pendiente distinguían requisitos recibidos de propuestas; la aprobación explícita abarca ambos. La aprobación del contenido y su verificación son estados independientes: **los 17 criterios están verificados según la evidencia de TASK-07 y TASK-08**.
 
-Contexto técnico: [arquitectura actual](../../architecture.md). Instrucciones operativas: [AGENTS.md](../../../AGENTS.md). Este documento no contiene un plan de implementación.
+Contexto técnico: [arquitectura actual](../../architecture.md). Instrucciones operativas: [CLAUDE.md](../../../CLAUDE.md). Este documento no contiene un plan de implementación.
 
 ## Objetivo e historia de usuario
 

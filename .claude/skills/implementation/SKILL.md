@@ -9,7 +9,7 @@ Completar el trabajo autorizado con cambios mínimos y coherentes con el reposit
 
 ## Preparación y alcance
 
-1. Consultar `AGENTS.md`, instrucciones aplicables, especificación, plan y seguimiento disponibles. Reutilizar el contexto suficiente de la conversación sin exigir documentos ni etapas anteriores para un trabajo autorizado.
+1. Consultar `CLAUDE.md`, instrucciones aplicables, especificación, plan y seguimiento disponibles. Reutilizar el contexto suficiente de la conversación sin exigir documentos ni etapas anteriores para un trabajo autorizado.
 2. Inspeccionar el estado actual y, si existe Git, la rama, cambios preparados, no preparados y archivos nuevos pertinentes. Preservar trabajo preexistente; no descartarlo, sobrescribirlo ni atribuírselo. Si se superpone de forma incompatible con la tarea, explicitar el bloqueo.
 3. Determinar qué tareas y decisiones cubre la autorización existente, sin pedirla otra vez. Conservar requerimientos, criterios e identificadores; detener la parte dependiente de una decisión pendiente que afecte el alcance.
 4. Identificar dependencias, verificaciones y línea base pertinente. Registrar fallos preexistentes antes de modificar cuando sea viable; no atribuir resultados antiguos a la versión actual.

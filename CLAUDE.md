@@ -14,7 +14,6 @@ Los proyectos declaran `LangVersion=latest`; esto no habilita APIs de runtimes p
 - `src/Commands`, `src/Options`: comandos y opciones del Toolkit.
 - `test/VSPets.Test`: MSTest; referencia el proyecto productivo y deshabilita el paralelismo del ensamblado.
 - `test/VSPets.Benchmarks`: BenchmarkDotNet; compila fuentes enlazadas del renderizador y enums, sin ProjectReference al proyecto productivo.
-- `.github/workflows/build.yaml`: compilación, pruebas, cobertura y publicación.
 
 ## Convenciones y arquitectura existentes (verificado)
 
