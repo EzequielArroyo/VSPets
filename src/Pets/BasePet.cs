@@ -189,6 +189,11 @@ namespace VSPets.Pets
         public virtual double IdleTiltCyclesPerSecond => 0.35;
 
         /// <summary>
+        /// Breathing scale variation while idle or sleeping (0 disables breathing).
+        /// </summary>
+        protected virtual double BreathingAmplitude => _breathingAmplitude;
+
+        /// <summary>
         /// Current behavior being performed (null if none).
         /// </summary>
         public string CurrentBehavior => _currentBehavior;
@@ -341,7 +346,7 @@ namespace VSPets.Pets
                 }
 
                 // Sinusoidal breathing effect
-                BreathingScale = 1.0 + Math.Sin(_breathingPhase) * _breathingAmplitude;
+                BreathingScale = 1.0 + Math.Sin(_breathingPhase) * BreathingAmplitude;
             }
             else
             {

@@ -394,6 +394,9 @@ namespace VSPets.Animation
                     case PetType.Tiger:
                         DrawTiger(dc, size, baseColor, accentColor, eyeColor, state, frame, outlinePen);
                         break;
+                    case PetType.Tank:
+                        DrawTank(dc, size, baseColor, accentColor, eyeColor, state, frame, outlinePen);
+                        break;
                     default:
                         DrawGenericPet(dc, size, baseColor, state, frame);
                         break;
@@ -588,6 +591,91 @@ namespace VSPets.Animation
             {
                 Oval(eye, 9.5, headY - 1, 1.4, 1.6);
                 Oval(CreateBrush(Colors.White), 9, headY - 1.6, 0.5, 0.5);
+            }
+        }
+
+        #endregion
+
+        #region Tank Drawing
+
+        private void DrawTank(DrawingContext dc, int size, Color baseColor, Color accentColor, Color eyeColor, PetState state, int frame, Pen outlinePen)
+        {
+            var scale = size / 32.0;
+            Brush hull = CreateBrush(baseColor);
+            Brush accent = CreateBrush(accentColor);
+            Brush shadow = CreateBrush(Color.FromRgb((byte)(baseColor.R * 0.55),
+                (byte)(baseColor.G * 0.55), (byte)(baseColor.B * 0.55)));
+            Brush track = CreateBrush(Color.FromRgb(45, 45, 45));
+            Brush wheel = CreateBrush(Color.FromRgb(110, 110, 110));
+            Pen detail = GetOrCreatePen(eyeColor, scale, PenLineCap.Round, PenLineCap.Round);
+            Pen barrel = GetOrCreatePen(Color.FromRgb((byte)(baseColor.R * 0.7),
+                (byte)(baseColor.G * 0.7), (byte)(baseColor.B * 0.7)), 2.2 * scale, PenLineCap.Round, PenLineCap.Flat);
+
+            Point At(double x, double y) => new(x * scale, y * scale);
+            Rect Box(double x1, double y1, double x2, double y2) => new(At(x1, y1), At(x2, y2));
+
+            bool sleeping = state == PetState.Sleeping;
+            bool happy = state == PetState.Happy;
+            bool moving = state is PetState.Walking or PetState.Running or PetState.Chasing
+                or PetState.Entering or PetState.Exiting;
+            bool dragging = state == PetState.Dragging;
+
+            // Rigid vehicle: only a small hop when happy; tilted and lifted while dragged.
+            double lift = happy ? (frame % 2) * 1.0 : 0;
+            if (dragging)
+            {
+                dc.PushTransform(new RotateTransform(-12, 16 * scale, 20 * scale));
+                lift = 2;
+            }
+
+            double y = -lift;
+
+            // Tracks with road wheels. Link marks advance with each frame while moving (left-facing).
+            dc.DrawRoundedRectangle(track, outlinePen, Box(3, 22 + y, 29, 29.5 + y), 3.5 * scale, 3.5 * scale);
+            for (int i = 0; i < 5; i++)
+            {
+                dc.DrawEllipse(wheel, null, At(7.5 + i * 4.25, 25.8 + y), 1.7 * scale, 1.7 * scale);
+            }
+
+            double phase = moving ? (frame % 4) * 0.9 : 0;
+            for (int i = 0; i < 7; i++)
+            {
+                double x = 4.5 + ((i * 3.6 + 3.6 - phase) % 25.2);
+                dc.DrawLine(detail, At(x, 22.4 + y), At(x, 23.4 + y));
+                dc.DrawLine(detail, At(32 - x, 28.6 + y), At(32 - x, 29.2 + y));
+            }
+
+            // Hull.
+            dc.DrawRoundedRectangle(hull, outlinePen, Box(4, 17 + y, 28, 23 + y), 1.5 * scale, 1.5 * scale);
+            dc.DrawRectangle(shadow, null, Box(5, 21.5 + y, 27, 23 + y));
+
+            // Barrel: raised when happy, lowered when asleep.
+            double elevation = happy ? 4 + (frame % 2) : sleeping ? -1.5 : 0;
+            dc.DrawLine(barrel, At(11, 13.5 + y), At(1.5, 13.5 + y - elevation));
+            dc.DrawRectangle(shadow, null, Box(0.8, 12.6 + y - elevation, 2.3, 14.4 + y - elevation));
+
+            // Turret with a vision slit facing left.
+            dc.DrawRoundedRectangle(hull, outlinePen, Box(10, 10.5 + y, 22, 17.5 + y), 3 * scale, 3 * scale);
+            dc.DrawRectangle(accent, null, Box(11.5, 12 + y, 20.5, 13 + y));
+            dc.DrawLine(detail, At(12, 14.5 + y), At(14.5, 14.5 + y));
+
+            // Hatch: open dome when awake, closed flat lid when sleeping.
+            if (sleeping)
+            {
+                dc.DrawRectangle(shadow, null, Box(15, 10 + y, 19.5, 10.8 + y));
+            }
+            else
+            {
+                dc.DrawEllipse(shadow, null, At(17.3, 10.4 + y), 2.4 * scale, 1.3 * scale);
+            }
+
+            // Antenna sways slightly while moving.
+            double sway = moving ? ((frame % 2) == 0 ? -0.6 : 0.6) : 0;
+            dc.DrawLine(detail, At(21, 11 + y), At(22.5 + sway, 4.5 + y));
+
+            if (dragging)
+            {
+                dc.Pop();
             }
         }
 

@@ -525,6 +525,7 @@ namespace VSPets.Services
                 PetType.Fish => color.HasValue ? new Fish(color.Value) : Fish.CreateRandom(),
                 PetType.Tiger => color.HasValue ? new Tiger(color.Value) : Tiger.CreateRandom(),
                 PetType.Capybara => color.HasValue ? new Capybara(color.Value) : Capybara.CreateRandom(),
+                PetType.Tank => color.HasValue ? new Tank(color.Value) : Tank.CreateRandom(),
                 _ => Cat.CreateRandom()
             };
         }

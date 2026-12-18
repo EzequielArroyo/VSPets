@@ -20,7 +20,8 @@ namespace VSPets.Models
         Bird,
         Fish,
         Tiger,
-        Capybara = 15
+        Capybara = 15,
+        Tank = 16
     }
 
     /// <summary>
